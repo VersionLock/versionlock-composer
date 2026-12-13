@@ -1,0 +1,51 @@
+{
+    "name": "versionlock/composer-plugin",
+    "description": "Reports a project's composer.lock to VersionLock after composer install and update, to find vulnerable, outdated and end-of-life dependencies.",
+    "type": "composer-plugin",
+    "keywords": [
+        "security",
+        "vulnerabilities",
+        "dependencies",
+        "composer.lock",
+        "versionlock"
+    ],
+    "homepage": "https://versionlock.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Vallic",
+            "homepage": "https://vallic.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/VersionLock/versionlock-composer/issues",
+        "source": "https://github.com/VersionLock/versionlock-composer"
+    },
+    "require": {
+        "php": ">=8.1",
+        "composer-plugin-api": "^2.0"
+    },
+    "require-dev": {
+        "composer/composer": "^2.6",
+        "phpunit/phpunit": "^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "VersionLock\\Composer\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "VersionLock\\Composer\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "class": "VersionLock\\Composer\\Plugin"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
